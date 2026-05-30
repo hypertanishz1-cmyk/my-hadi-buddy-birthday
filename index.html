@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bhai ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:linear-gradient(135deg,#ff758c,#ff7eb3);height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.page{display:none;width:90%;max-width:800px;background:#fff;padding:40px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.2);text-align:center}
+.active{display:block}
+h1{margin-bottom:20px;color:#ff4f81}
+p{font-size:18px;line-height:1.8;color:#444}
+button{margin:15px;padding:12px 28px;border:none;border-radius:30px;font-size:16px;cursor:pointer}
+.continue{background:#ff4f81;color:white}
+.cancel{background:#ddd}
+.next{background:#4CAF50;color:white}
+.hearts{position:fixed;width:100%;height:100%;pointer-events:none}
+.heart{position:absolute;font-size:25px;animation:float 5s linear infinite}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-100px);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="page active" id="page1">
+<h1>🎉 Birthday Special 🎉</h1>
+<p>Warning! This website contains dangerous amounts of friendship, memories and emotional damage. ❤️😂</p>
+<button class="continue" onclick="showPage(3)">Continue ➜</button>
+<button class="cancel" onclick="showPage(2)">Cancel ❌</button>
+</div>
+
+<div class="page" id="page2">
+<h1>🤨 Seriously?</h1>
+<p>You clicked cancel? The HTML is crying, the CSS is disappointed and JavaScript has trust issues now. 😭<br><br>Nice try buddy... You're still going to continue. 😂❤️</p>
+<button class="continue" onclick="showPage(3)">Fine, Continue 😭</button>
+</div>
+
+<div class="page" id="page3">
+<h1>🎁 Surprise!</h1>
+<p>Happy Birthday Bhai! ❤️<br><br>You are one of the few people who made my school life memorable.</p>
+<button class="next" onclick="showPage(4)">Next Surprise ➜</button>
+</div>
+
+<div class="page" id="page4">
+<h1>🤝 My Huddy Buddy</h1>
+<p>Bhai, school would've been boring without you. From random jokes and class memories to all the laughs we've shared, you've always been there. No matter how much we roast each other, you're my brother from another mother. ❤️😂</p>
+<button class="next" onclick="showPage(5)">Final Message ❤️</button>
+</div>
+
+<div class="page" id="page5">
+<h1>❤️ Happy Birthday Bhai ❤️</h1>
+<p>
+Yaar, it's crazy to think that our friendship started because of that Himlands series, and look at us now. From 8th class till today, we've been through so much together. I still remember how our class teacher wanted to separate us because we were always together. 😂 Our friendship reached a point where people would see one of us and instantly ask, "Where's the other one?"<br><br>
+
+We've had so many memories, so many laughs, and even some tough times, but through everything, you've remained my friend. You've trusted me with things that mattered to you, especially when you talked about your family and your father. I'm really glad that I got a friend like you in my life.<br><br>
+
+No matter where life takes us, you'll always be one of the most important friends I've ever had. I hope this year brings happiness, success, good health, and everything you've been wishing for. ❤️🎂✨<br><br>
+
+Happy Birthday once again. And remember, no matter how much time passes, I'll always be the guy people ask about when they see you alone. 🤝😂❤️
+</p>
+</div>
+
+<script>
+function showPage(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page'+page).classList.add('active');
+}
+function createHeart(){
+const h=document.createElement('div');
+h.className='heart';
+h.innerHTML='❤️';
+h.style.left=Math.random()*100+'vw';
+document.getElementById('hearts').appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
